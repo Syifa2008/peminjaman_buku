@@ -170,3 +170,4 @@ class LoanController extends Controller
         return back()->with('success', 'Laporan kerusakan/hilang berhasil disimpan');
     }
 }
+

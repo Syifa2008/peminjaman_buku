@@ -1,12 +1,16 @@
 @extends('layouts.admin')
 
 @section('content')
+<div class="container mx-auto px-4 py-6">
+    <!-- Header Welcome Section -->
     <div class="mb-8 rounded-3xl p-8 shadow-sm" style="background-color: #E6F4EA; border: 1px solid #A7F3D0;">
         <h1 class="text-4xl font-black tracking-tight" style="color: #064E3B;">Halo, {{ auth()->user()->name }}! 👋</h1>
-        <p class="mt-2 text-lg font-medium" style="color: #059669;">Siap untuk mengelola Inventaris hari ini?</p>
+        <p class="mt-2 text-lg font-medium" style="color: #059669;">Overviewwwww</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Stats Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Card: Total Alat -->
         <div class="rounded-2xl shadow-sm p-6 transform hover:scale-105 transition duration-300" style="background: white; border-bottom: 4px solid #059669;">
             <div class="flex items-center justify-between">
                 <div>
@@ -17,6 +21,7 @@
             </div>
         </div>
 
+        <!-- Card: Total Peminjaman -->
         <div class="rounded-2xl shadow-sm p-6 transform hover:scale-105 transition duration-300" style="background: white; border-bottom: 4px solid #10B981;">
             <div class="flex items-center justify-between">
                 <div>
@@ -27,6 +32,7 @@
             </div>
         </div>
 
+        <!-- Card: Alat Dipinjam -->
         <div class="rounded-2xl shadow-sm p-6 transform hover:scale-105 transition duration-300" style="background: white; border-bottom: 4px solid #F59E0B;">
             <div class="flex items-center justify-between">
                 <div>
@@ -39,6 +45,7 @@
             </div>
         </div>
 
+        <!-- Card: Total Pengguna -->
         <div class="rounded-2xl shadow-sm p-6 transform hover:scale-105 transition duration-300" style="background: white; border-bottom: 4px solid #064E3B;">
             <div class="flex items-center justify-between">
                 <div>
@@ -50,7 +57,9 @@
         </div>
     </div>
 
+    <!-- Bottom Two Columns -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Recent Loans Section -->
         <div class="rounded-3xl shadow-sm p-6 bg-white border border-emerald-50">
             <div class="flex items-center justify-between mb-6">
                 <h2 class="text-xl font-black" style="color: #064E3B;">Peminjaman Terbaru</h2>
@@ -106,6 +115,7 @@
             </div>
         </div>
 
+        <!-- Tool Stock Section -->
         <div class="rounded-3xl shadow-sm p-6 bg-white border border-emerald-50">
             <div class="flex items-center justify-between mb-6">
                 <h2 class="text-xl font-black" style="color: #064E3B;">Stok Alat</h2>
@@ -157,4 +167,5 @@
             </div>
         </div>
     </div>
+</div>
 @endsection

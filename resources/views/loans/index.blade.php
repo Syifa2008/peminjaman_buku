@@ -35,7 +35,9 @@
             </td>
             <td class="px-4 py-2">
                 @if(!$loan->tanggal_kembali)
-                <button onclick="openReturnModal({{ $loan->id }}, '{{ $loan->nama_peminjam }}')" class="px-2 py-1 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
+                <button onclick="openReturnModal({{ $loan->id }}, '{{ $loan->nama_peminjam }}')" 
+                        class="px-2 py-1 rounded font-semibold" 
+                        style="background-color: #3B82F6; color: #FFFFFF;">
                     Kembalikan
                 </button>
                 @endif
@@ -57,7 +59,7 @@
         <div style="display: flex; gap: 0.75rem;">
             <form id="returnForm" method="POST" style="flex: 1;">
                 @csrf
-                <button type="submit" style="width: 100%; padding: 0.5rem; border-radius: 0.375rem; font-weight: 600; background-color: #CDEDEA; color: #374151; cursor: pointer;">
+                <button type="submit" style="width: 100%; padding: 0.5rem; border-radius: 0.375rem; font-weight: 600; background-color: #3B82F6; color: #FFFFFF; cursor: pointer;">
                     Kembalikan
                 </button>
             </form>

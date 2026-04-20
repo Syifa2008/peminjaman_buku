@@ -43,7 +43,7 @@
     <div class="w-64 text-white flex flex-col shadow-2xl border-r border-emerald-900" style="background-color: #064E3B;">
 
         <div class="p-6 text-2xl font-black tracking-tighter border-b border-emerald-800 flex items-center gap-2" style="background-color: #022C22;">
-            <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm shadow-inner">S</div>
+            <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm shadow-inner"></div>
             SmartBC
         </div>
 

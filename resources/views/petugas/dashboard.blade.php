@@ -1,4 +1,4 @@
-@extends('layouts.petugas')
+<!-- @extends('layouts.petugas')
 
 @section('content')
 
@@ -96,3 +96,4 @@
 </div>
 
 @endsection
+ -->

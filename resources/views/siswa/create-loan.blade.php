@@ -33,7 +33,7 @@
         @csrf
 
         <div>
-            <label class="block text-sm font-semibold mb-2" style="color: #374151;">Nama Anda</label>
+            <label class="block text-sm font-semibold mb-2" style="color: #374151;">Nama </label>
             <input type="text" 
                    value="{{ auth()->user()->name }}" 
                    disabled
@@ -49,7 +49,7 @@
                 <option value="">-- Pilih Alat --</option>
                 @foreach($tools as $tool)
                     <option value="{{ $tool->id }}" {{ old('tool_id') == $tool->id ? 'selected' : '' }}>
-                        {{ $tool->nama_alat }} (Stok: {{ $tool->stok }})
+                        {{ $tool->nama_alat }} (Tersedia: {{ $tool->stok_tersedia }})
                     </option>
                 @endforeach
             </select>

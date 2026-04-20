@@ -89,9 +89,13 @@
                                 </td>
                                 <td class="px-6 py-4 text-sm">
                                     @if ($loan->denda > 0 && $loan->denda_status !== 'lunas')
-                                        <a href="{{ route('siswa.denda-payments.index') }}" class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition">
-                                            💳 Bayar
-                                        </a>
+                                        <form action="{{ route('siswa.denda-payments.pay-now') }}" method="POST">
+    @csrf
+    <button type="submit"
+        class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition">
+        💳 Bayar
+    </button>
+</form>
                                     @else
                                         <span class="px-3 py-2 bg-gray-300 text-gray-600 text-xs font-semibold rounded-lg">
                                             ✓ Selesai

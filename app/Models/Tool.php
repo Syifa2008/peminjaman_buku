@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,20 +9,10 @@ class Tool extends Model
     use HasFactory;
 
     protected $fillable = [
-        'category_id',
-        'kode_alat',
         'nama_alat',
-        'merk',
-        'lokasi',
         'kondisi',
-        'jurusan',
         'stok',
-        'tanggal',
-        'harga'
-    ];
-
-    protected $casts = [
-        'tanggal' => 'datetime',
+        'category_id'
     ];
 
     public function category()
@@ -31,8 +20,15 @@ class Tool extends Model
         return $this->belongsTo(Category::class);
     }
 
-    public function loans()
-    {
-        return $this->hasMany(Loan::class);
-    }
+    public function peminjaman()
+{
+    return $this->hasMany(\App\Models\Loan::class);
+}
+
+    public function getStokTersediaAttribute()
+{
+    return $this->stok - $this->peminjaman()
+        ->where('status', 'approved')
+        ->sum('jumlah');
+}
 }

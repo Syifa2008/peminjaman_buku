@@ -34,10 +34,14 @@
                 @endif
             </td>
             <td class="px-4 py-2 space-x-2">
-                <a href="{{ route('users.edit', $user->id) }}" class="px-2 py-1 rounded font-semibold text-sm" style="background-color: #CDEDEA; color: #374151; text-decoration: none;">
+                <a href="{{ route('users.edit', $user->id) }}" 
+                   class="px-2 py-1 rounded font-semibold text-sm" 
+                   style="background-color: #FBBF24; color: #78350F; display: inline-block; text-decoration: none;">
                     Edit
                 </a>
-                <button onclick="openDeleteModal({{ $user->id }}, '{{ $user->name }}')" class="px-2 py-1 rounded font-semibold text-sm" style="background-color: #e74c3c; color: white; cursor: pointer;">
+                <button onclick="openDeleteModal({{ $user->id }}, '{{ $user->name }}')" 
+                        class="px-2 py-1 rounded font-semibold text-sm" 
+                        style="background-color: #EF4444; color: white; cursor: pointer;">
                     Hapus
                 </button>
             </td>
@@ -59,7 +63,7 @@
             <form id="deleteForm" method="POST" style="flex: 1;">
                 @csrf
                 @method('DELETE')
-                <button type="submit" style="width: 100%; padding: 0.5rem; border-radius: 0.375rem; font-weight: 600; background-color: #e74c3c; color: white; cursor: pointer;">
+                <button type="submit" style="width: 100%; padding: 0.5rem; border-radius: 0.375rem; font-weight: 600; background-color: #EF4444; color: white; cursor: pointer;">
                     Hapus
                 </button>
             </form>

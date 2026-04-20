@@ -13,13 +13,12 @@
 <table class="min-w-full border">
     <thead style="background-color: #DCEBFA;">
         <tr>
-            <th class="px-4 py-2" style="color: #374151;">Kode</th>
+        
             <th class="px-4 py-2" style="color: #374151;">Nama Alat</th>
-            <th class="px-4 py-2" style="color: #374151;">Merk</th>
-            <th class="px-4 py-2" style="color: #374151;">Lokasi</th>
+            
             <th class="px-4 py-2" style="color: #374151;">Kondisi</th>
             <th class="px-4 py-2" style="color: #374151;">Kategori</th>
-            <th class="px-4 py-2" style="color: #374151;">Jurusan</th>
+            
             <th class="px-4 py-2" style="color: #374151;">Stok</th>
             <th class="px-4 py-2" style="color: #374151;">Aksi</th>
         </tr>
@@ -27,23 +26,25 @@
     <tbody>
         @forelse ($tools as $tool)
         <tr class="border-b text-center">
-            <td class="px-4 py-2">{{ $tool->kode_alat }}</td>
             <td class="px-4 py-2">{{ $tool->nama_alat }}</td>
-            <td class="px-4 py-2">{{ $tool->merk }}</td>
-            <td class="px-4 py-2">{{ $tool->lokasi }}</td>
+        
             <td class="px-4 py-2">{{ $tool->kondisi }}</td>
             <td class="px-4 py-2">{{ $tool->category->nama_kategori ?? '-' }}</td>
-            <td class="px-4 py-2">{{ $tool->jurusan }}</td>
+           
             <td class="px-4 py-2">
                 <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded font-semibold">
                     {{ $tool->stok }}
                 </span>
             </td>
             <td class="px-4 py-2 space-x-2">
-                <a href="{{ route('tools.edit', $tool->id) }}" class="px-2 py-1 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
+                <a href="{{ route('tools.edit', $tool->id) }}" 
+                   class="px-2 py-1 rounded font-semibold" 
+                   style="background-color: #FBBF24; color: #78350F; display: inline-block;">
                     Edit
                 </a>
-                <button onclick="openDeleteModal({{ $tool->id }}, '{{ $tool->nama_alat }}')" class="px-2 py-1 rounded font-semibold" style="background-color: #e74c3c; color: white;">
+                <button onclick="openDeleteModal({{ $tool->id }}, '{{ $tool->nama_alat }}')" 
+                        class="px-2 py-1 rounded font-semibold" 
+                        style="background-color: #EF4444; color: white; margin-left: 0.25rem;">
                     Hapus
                 </button>
             </td>
@@ -71,7 +72,7 @@
             <form id="deleteForm" method="POST" class="flex-1">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="w-full py-2 rounded font-semibold transition" style="background-color: #e74c3c; color: white;">
+                <button type="submit" class="w-full py-2 rounded font-semibold transition" style="background-color: #EF4444; color: white;">
                     Hapus
                 </button>
             </form>

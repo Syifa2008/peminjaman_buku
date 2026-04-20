@@ -9,23 +9,23 @@
     @vite(['resources/css/app.css','resources/js/app.js'])
 
     <style>
-    /* 1. Paksa Background Halaman & Tabel */
+    
     body, [style*="background-color: #FFF7E6"] {
         background-color: #F0FDF4 !important; /* Hijau Pucat Sejuk */
     }
 
-    /* 2. Paksa Header Tabel (Biru lama jadi Hijau) */
+
     thead, [style*="background-color: #DCEBFA"] {
         background-color: #ECFDF5 !important;
         border-bottom: 2px solid #A7F3D0 !important;
     }
 
-    /* 3. Paksa Warna Teks Judul & Header Tabel */
+    
     h1, th, [style*="color: #374151"] {
         color: #064E3B !important;
     }
 
-    /* 4. Paksa Tombol "+ Tambah", "Simpan", & "Edit" jadi Hijau Tua */
+
     a[href*="create"], button[type="submit"], [style*="background-color: #CDEDEA"] {
         background-color: #059669 !important;
         color: white !important;
@@ -55,7 +55,7 @@
 
         <div class="p-6 text-2xl font-black tracking-tighter border-b border-emerald-800 flex items-center gap-2" style="background-color: #022C22;">
             <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
-                <span class="text-white text-sm">S</span>
+                <span class="text-white text-sm"></span>
             </div>
             SmartBC
         </div>
@@ -141,6 +141,17 @@
                </svg>
                Manajemen User
             </a>
+
+            <a href="{{ route('activity-logs.index') }}"
+   class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-bold border-l-4"
+   style="{{ request()->is('activity-logs*') ? 'background-color: #059669; color: #FFFFFF; border-color: #34D399;' : 'color: #A7F3D0; border-color: transparent;' }}">
+
+   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+       <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 13l3 3 7-7" />
+   </svg>
+
+   Login Aktivitas
+</a>
 
         </nav>
 
