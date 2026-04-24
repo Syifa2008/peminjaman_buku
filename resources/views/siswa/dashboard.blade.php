@@ -96,7 +96,7 @@
     <!-- Riwayat Peminjaman -->
     <div class="bg-white rounded-xl shadow-lg p-5 border border-gray-100">
         <div class="flex items-center justify-between mb-4">
-            <h2 class="text-xl font-bold text-gray-800">? Riwayat Peminjaman</h2>
+            <h2 class="text-xl font-bold text-gray-800">? Riwayat Pengembalian</h2>
             <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs font-semibold">5 terakhir</span>
         </div>
         @php
@@ -142,8 +142,8 @@
                     <div class="inline-flex items-center justify-center w-12 h-12 bg-gray-100 rounded-full mb-3">
                         <span class="text-xl text-gray-400">?</span>
                     </div>
-                    <p class="text-gray-500 font-medium text-sm">Belum ada riwayat peminjaman</p>
-                    <p class="text-xs text-gray-400 mt-1">Pinjam buku untuk melihat riwayat Anda</p>
+                    <p class="text-gray-500 font-medium text-sm">Belum ada riwayat pengembalian</p>
+                    <p class="text-xs text-gray-400 mt-1">Pinjam buku untuk melihat riwayat pengembalian Anda</p>
                 </div>
             @endif
     </div>
