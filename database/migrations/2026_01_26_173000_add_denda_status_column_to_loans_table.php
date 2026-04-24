@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Jika kolom sudah ada (mis. dari migrasi sebelumnya), skip untuk menghindari SQL duplicate
-        if (!Schema::hasColumn('loans', 'denda_status')) {
-            Schema::table('loans', function (Blueprint $table) {
+        Schema::table('loans', function (Blueprint $table) {
+            // Cek dulu apakah denda column ada sebelum membuat denda_status
+            if (Schema::hasColumn('loans', 'denda')) {
                 $table->string('denda_status')->default('tidak_ada_denda')->comment('tidak_ada_denda, menunggu_pembayaran, menunggu_verifikasi, lunas, ditolak')->after('denda');
-            });
-        }
+            }
+        });
     }
 
     /**

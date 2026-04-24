@@ -1,92 +1,75 @@
 @extends('layouts.admin')
 
 @section('content')
-<h1 class="text-3xl font-bold mb-6" style="color: #374151;">Data Peminjaman</h1>
-
-<a href="{{ route('loans.create') }}" class="inline-block mb-4 px-4 py-2 rounded font-semibold" style="background-color: #CDEDEA; color: #374151;">
-    + Pinjam Alat
-</a>
-
-<div class="overflow-x-auto rounded shadow" style="background-color: #FFF7E6;">
-<table class="w-full border">
-    <thead style="background-color: #DCEBFA;">
-        <tr>
-            <th class="px-4 py-2" style="color: #374151;">Nama</th>
-            <th class="px-4 py-2" style="color: #374151;">Alat</th>
-            <th class="px-4 py-2" style="color: #374151;">Jumlah</th>
-            <th class="px-4 py-2" style="color: #374151;">Tanggal</th>
-            <th class="px-4 py-2" style="color: #374151;">Status</th>
-            <th class="px-4 py-2" style="color: #374151;">Aksi</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach($loans as $loan)
-        <tr class="border-b text-center">
-            <td class="px-4 py-2">{{ $loan->nama_peminjam }}</td>
-            <td class="px-4 py-2">{{ $loan->tool->nama_alat }}</td>
-            <td class="px-4 py-2">{{ $loan->jumlah }}</td>
-            <td class="px-4 py-2">{{ $loan->tanggal_pinjam }}</td>
-            <td class="px-4 py-2">
-                @if($loan->tanggal_kembali)
-                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded font-semibold">Sudah dikembalikan</span>
-                @else
-                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded font-semibold">Dipinjam</span>
-                @endif
-            </td>
-            <td class="px-4 py-2">
-                @if(!$loan->tanggal_kembali)
-                <button onclick="openReturnModal({{ $loan->id }}, '{{ $loan->nama_peminjam }}')" 
-                        class="px-2 py-1 rounded font-semibold" 
-                        style="background-color: #3B82F6; color: #FFFFFF;">
-                    Kembalikan
-                </button>
-                @endif
-            </td>
-        </tr>
-        @endforeach
-    </tbody>
-</table>
+<div class="mb-4 flex items-center justify-between">
+    <h1 class="text-3xl font-bold" style="color: #374151;">📚 Transaksi Peminjaman</h1>
 </div>
 
-<!-- Modal Return -->
-<div id="returnModal" style="display: none; position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.5); align-items: center; justify-content: center; z-index: 50;">
-    <div style="border-radius: 0.5rem; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); padding: 1.5rem; max-width: 28rem; margin-left: 1rem; margin-right: 1rem; background-color: #DCEBFA; border: 4px solid #CDEDEA;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-            <h2 style="font-size: 1.25rem; font-weight: bold; color: #374151;">Konfirmasi Pengembalian</h2>
-            <button onclick="closeReturnModal()" style="color: #9CA3AF; cursor: pointer; font-size: 1.5rem;">×</button>
-        </div>
-        <p style="margin-bottom: 1.5rem; color: #374151;">Kembalikan alat yang dipinjam oleh <strong id="loanName"></strong>?</p>
-        <div style="display: flex; gap: 0.75rem;">
-            <form id="returnForm" method="POST" style="flex: 1;">
-                @csrf
-                <button type="submit" style="width: 100%; padding: 0.5rem; border-radius: 0.375rem; font-weight: 600; background-color: #3B82F6; color: #FFFFFF; cursor: pointer;">
-                    Kembalikan
-                </button>
-            </form>
-            <button onclick="closeReturnModal()" style="flex: 1; padding: 0.5rem; border-radius: 0.375rem; font-weight: 600; background-color: #CDEDEA; color: #374151; cursor: pointer;">
-                Batal
-            </button>
-        </div>
+@if(session('success'))
+    <div class="mb-4 p-4 rounded-lg" style="background-color: #D1FAE5; color: #065f46; border: 1px solid #A7F3D0;">
+        {{ session('success') }}
     </div>
+@endif
+
+<div class="rounded-lg shadow-lg overflow-hidden" style="background-color: white;">
+    <table class="w-full">
+        <thead style="background-color: #065f46;">
+            <tr>
+                <th class="px-4 py-3 text-left text-white font-semibold">Nama</th>
+                <th class="px-4 py-3 text-left text-white font-semibold">Buku</th>
+                <th class="px-4 py-3 text-left text-white font-semibold">Jumlah</th>
+                <th class="px-4 py-3 text-left text-white font-semibold">Tanggal Pinjam</th>
+                <th class="px-4 py-3 text-left text-white font-semibold">Tanggal Kembali</th>
+                <th class="px-4 py-3 text-left text-white font-semibold">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($loans as $loan)
+                @if($loan->status === 'dipinjam' || $loan->status === 'sudah dikembalikan')
+            <tr class="border-b transition hover:opacity-90" style="background-color: #FFF7E6; border-color: #E5E7EB;">
+                <td class="px-4 py-3 font-semibold" style="color: #374151;">{{ $loan->user->name ?? '-' }}</td>
+                <td class="px-4 py-3" style="color: #374151;">{{ $loan->book->judul ?? '-' }}</td>
+                <td class="px-4 py-3" style="color: #374151;">
+                    <span class="px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                        {{ $loan->jumlah }}
+                    </span>
+                </td>
+                <td class="px-4 py-3" style="color: #374151;">{{ \Carbon\Carbon::parse($loan->tanggal_pinjam)->format('d M Y') }}</td>
+                <td class="px-4 py-3" style="color: #374151;">
+                    @if($loan->tanggal_kembali_target)
+                        {{ \Carbon\Carbon::parse($loan->tanggal_kembali_target)->format('d M Y') }}
+                    @else
+                        <span class="text-gray-400 italic">-</span>
+                    @endif
+                </td>
+                <td class="px-4 py-3">
+                    @if($loan->status === 'dipinjam')
+                        <span class="px-2 py-1 rounded text-sm font-semibold bg-green-100 text-green-800">
+                            Dipinjam
+                        </span>
+                    @else
+                        <span class="px-2 py-1 rounded text-sm font-semibold bg-gray-100 text-gray-800">
+                            Sudah Dikembalikan
+                        </span>
+                    @endif
+                </td>
+            </tr>
+                @endif
+            @endforeach
+            @if(empty($loans->filter(function($loan) { return $loan->status === 'dipinjam' || $loan->status === 'sudah dikembalikan'; })))
+            <tr>
+                <td colspan="6" class="px-4 py-8 text-center" style="color: #6B7280;">
+                    <div class="mb-4">
+                        <svg class="w-16 h-16 mx-auto" style="color: #D1D5DB;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                    </div>
+                    <p class="text-lg font-semibold mb-2">Tidak ada data peminjaman</p>
+                    <p class="text-sm">Belum ada transaksi peminjaman buku</p>
+                </td>
+            </tr>
+            @endif
+        </tbody>
+    </table>
 </div>
-
-<script>
-    function openReturnModal(id, name) {
-        document.getElementById('loanName').textContent = name;
-        document.getElementById('returnForm').action = `/loans/${id}/return`;
-        document.getElementById('returnModal').style.display = 'flex';
-    }
-
-    function closeReturnModal() {
-        document.getElementById('returnModal').style.display = 'none';
-    }
-
-    // Close modal when clicking outside
-    document.getElementById('returnModal').addEventListener('click', function(e) {
-        if (e.target === this) {
-            closeReturnModal();
-        }
-    });
-</script>
-
 @endsection

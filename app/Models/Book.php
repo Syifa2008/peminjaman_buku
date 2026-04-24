@@ -12,9 +12,27 @@ class Book extends Model
     protected $fillable = [
         'kode_buku',
         'judul',
-        'pengarang',
+        'penulis',
         'penerbit',
-        'tahun',
-        'stok'
+        'tahun_terbit',
+        'stok',
+        'category_id'
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function peminjaman()
+    {
+        return $this->hasMany(\App\Models\Loan::class, 'book_id');
+    }
+
+    public function getStokTersediaAttribute()
+    {
+        return $this->stok - $this->peminjaman()
+            ->where('status', 'approved')
+            ->sum('jumlah');
+    }
 }

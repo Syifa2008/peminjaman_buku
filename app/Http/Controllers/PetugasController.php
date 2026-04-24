@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Loan;
-use App\Models\Tool;
+use App\Models\Book;
 use App\Helpers\DendaHelper;
 use App\Helpers\ActivityHelper;
 use Illuminate\Http\Request;
@@ -13,11 +13,11 @@ use PDF;
 
 class PetugasController extends Controller
 {
-    // ================= TOOLS =================
-    public function toolsIndex()
+    // ================= BOOKS =================
+    public function booksIndex()
     {
-        $tools = Tool::all();
-        return view('petugas.tools', compact('tools'));
+        $books = Book::all();
+        return view('petugas.books', compact('books'));
     }
 
     // ================= APPROVE =================
@@ -48,8 +48,8 @@ class PetugasController extends Controller
             'tanggal_kembali_target' => $tanggal_kembali_target
         ]);
 
-        $loan->tool->stok -= $loan->jumlah;
-        $loan->tool->save();
+        $loan->book->stok -= $loan->jumlah;
+        $loan->book->save();
 
         return redirect()->route('petugas.approve-loans')
             ->with('success', 'Peminjaman disetujui');
@@ -65,7 +65,7 @@ class PetugasController extends Controller
     public function validateReturnIndex()
     {
         $loans = Loan::where('status', 'approved')
-            ->with(['user', 'tool'])
+            ->with(['user', 'book'])
             ->get();
 
         return view('petugas.validate-returns', compact('loans'));
@@ -167,13 +167,13 @@ class PetugasController extends Controller
         $filter = $request->get('filter', 'all');
 
         if ($filter === 'pending') {
-            $loans = Loan::where('status', 'pending')->with(['user', 'tool'])->get();
+            $loans = Loan::where('status', 'pending')->with(['user', 'book'])->get();
         } elseif ($filter === 'approved') {
-            $loans = Loan::where('status', 'approved')->with(['user', 'tool'])->get();
+            $loans = Loan::where('status', 'approved')->with(['user', 'book'])->get();
         } elseif ($filter === 'rejected') {
-            $loans = Loan::where('status', 'rejected')->with(['user', 'tool'])->get();
+            $loans = Loan::where('status', 'rejected')->with(['user', 'book'])->get();
         } else {
-            $loans = Loan::with(['user', 'tool'])->get();
+            $loans = Loan::with(['user', 'book'])->get();
         }
 
         return view('petugas.reports', compact('loans'));
@@ -183,14 +183,14 @@ class PetugasController extends Controller
     public function laporanPeminjaman(Request $request)
     {
         $query = Loan::where('status', 'returned')
-            ->with(['user', 'tool']);
+            ->with(['user', 'book']);
 
         if ($request->filled('user_id')) {
             $query->where('user_id', $request->user_id);
         }
 
         if ($request->filled('tool_id')) {
-            $query->where('tool_id', $request->tool_id);
+            $query->where('book_id', $request->book_id);
         }
 
         if ($request->filled('tanggal_dari')) {
@@ -205,9 +205,9 @@ class PetugasController extends Controller
         $loans = $query->orderBy('tanggal_kembali', 'desc')->paginate(10);
 
         $users = \App\Models\User::where('role', 'siswa')->get();
-        $tools = Tool::all();
+        $books = Book::all();
 
-        return view('petugas.laporan-peminjaman', compact('loans', 'users', 'tools'));
+        return view('petugas.laporan-peminjaman', compact('loans', 'users', 'books'));
     }
 }
 

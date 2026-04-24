@@ -2,122 +2,128 @@
 
 @section('content')
 
-<!-- Header -->
-<div class="mb-8 rounded-lg p-8 shadow-lg" style="background-color: #CDEDEA;">
-    <h1 class="text-4xl font-bold drop-shadow-md" style="color: #374151;">
-        📋 Peminjaman Saya
-    </h1>
-    <p class="mt-2 drop-shadow-sm" style="color: #374151;">
-        Kelola peminjaman dan pengembalian alat Anda
-    </p>
+<!-- Elegant Header -->
+<div class="mb-8 rounded-2xl shadow-xl p-8" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">📋 Peminjaman Saya</h1>
+            <p class="text-gray-600 text-lg">Kelola peminjaman dan pengembalian buku Anda</p>
+        </div>
+        <div class="bg-blue-50 rounded-xl p-4 border border-blue-200">
+            <div class="text-center">
+                <div class="text-2xl font-bold text-blue-600">{{ \App\Models\Loan::where('user_id', auth()->id())->whereIn('status', ['dipinjam', 'pending', 'ditolak', 'menunggu_pengembalian'])->count() }}</div>
+                <div class="text-sm text-gray-600">Aktif</div>
+            </div>
+        </div>
+    </div>
 </div>
 
-<!-- Tombol Ajukan Pinjaman -->
-<div class="mb-6">
+<!-- Simple Action Button -->
+<div class="mb-8">
     <a href="{{ route('siswa.loans.create') }}" 
-       class="inline-block px-6 py-2 rounded font-semibold transition"
-       style="background-color: #CDEDEA; color: #374151;">
-        ➕ Ajukan Pinjaman Baru
+       class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200"
+       style="background-color: #3B82F6; color: white;">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Ajukan Pinjaman Baru
     </a>
 </div>
 
-<!-- Peminjaman Aktif -->
-<div class="rounded-lg shadow-lg p-6 mb-8" style="background-color: #DCEBFA;">
-    <h2 class="text-2xl font-bold mb-4" style="color: #374151;">📦 Peminjaman Aktif</h2>
+<!-- Elegant Peminjaman Aktif -->
+<div class="rounded-2xl shadow-xl overflow-hidden mb-8" style="background-color: #FFFFFF; border: 1px solid #E2E8F0;">
+    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-4 border-b border-gray-200">
+        <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+            <span class="bg-blue-100 text-blue-600 rounded-lg p-2 mr-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+            </span>
+            Peminjaman Aktif
+        </h2>
+    </div>
 
     @php
         $myLoans = \App\Models\Loan::where('user_id', auth()->id())
-            ->whereNull('tanggal_kembali')
-            ->with('tool')
+            ->whereIn('status', ['dipinjam', 'pending', 'ditolak', 'menunggu_pengembalian'])
+            ->with('book', 'user')
             ->orderBy('tanggal_pinjam', 'desc')
             ->get();
     @endphp
 
     @if($myLoans->count())
         <div class="overflow-x-auto">
-            <table class="w-full border-collapse">
-                <thead style="background-color: #CDEDEA;">
-                    <tr>
-                        <th class="px-4 py-2 text-left" style="color: #374151;">Alat</th>
-                        <th class="px-4 py-2 text-left" style="color: #374151;">Jumlah</th>
-                        <th class="px-4 py-2 text-left" style="color: #374151;">Tanggal Pinjam</th>
-                        <th class="px-4 py-2 text-left" style="color: #374151;">Batas Kembali</th>
-                        <th class="px-4 py-2 text-left" style="color: #374151;">Alasan (jika rusak/hilang)</th>
-                        <th class="px-4 py-2 text-right" style="color: #374151;">💰 Denda</th>
-                        <th class="px-4 py-2 text-center" style="color: #374151;">Status</th>
+            <table class="w-full">
+                <thead>
+                    <tr class="bg-gray-50 border-b border-gray-200">
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Nama</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Judul Buku</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Jumlah</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Tgl Pinjam</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Tgl Kembali</th>
+                        <th class="px-6 py-4 text-center text-sm font-semibold text-gray-700">Status</th>
+                        <th class="px-6 py-4 text-center text-sm font-semibold text-gray-700">Aksi</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="divide-y divide-gray-200">
                     @foreach($myLoans as $loan)
-                    <tr class="border-b" style="background-color: #FFF7E6;">
-                        <td class="px-4 py-2" style="color: #374151;">{{ $loan->tool->nama_alat ?? '-' }}</td>
-                        <td class="px-4 py-2" style="color: #374151;">{{ $loan->jumlah }}</td>
-                        <td class="px-4 py-2" style="color: #374151;">{{ $loan->tanggal_pinjam }}</td>
-                        <td class="px-4 py-2" style="color: #374151;">
-                            @if($loan->tanggal_kembali_target)
-                                <strong style="color: #0891b2;">{{ $loan->tanggal_kembali_target }}</strong>
+                    <tr class="hover:bg-gray-50 transition-colors duration-200">
+                        <td class="px-6 py-4 text-gray-700">
+                            <div class="font-medium">{{ $loan->user->name ?? '-' }}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="font-semibold text-gray-900">{{ $loan->book->judul ?? '-' }}</div>
+                            <div class="text-sm text-gray-500">{{ $loan->book->penulis ?? '-' }}</div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-700 text-center">
+                            {{ $loan->jumlah }}
+                        </td>
+                        <td class="px-6 py-4 text-gray-700">{{ \Carbon\Carbon::parse($loan->tanggal_pinjam)->format('d M Y') }}</td>
+                        <td class="px-6 py-4 text-gray-700">
+                            @if($loan->tanggal_kembali)
+                                {{ \Carbon\Carbon::parse($loan->tanggal_kembali)->format('d M Y') }}
+                            @elseif($loan->tanggal_kembali_target)
+                                {{ \Carbon\Carbon::parse($loan->tanggal_kembali_target)->format('d M Y') }}
                             @else
-                                <span style="color: #9CA3AF; font-style: italic;">Belum disetujui</span>
+                                <span class="text-gray-400">-</span>
                             @endif
                         </td>
-                        <td class="px-4 py-2 text-left" style="font-size: 0.9rem;">
-                            @if($loan->status === 'approved')
-                                <button onclick="openAlasanModal({{ $loan->id }}, '{{ $loan->tool->nama_alat }}')" class="px-3 py-1 rounded text-sm font-semibold" style="background-color: #DBEAFE; color: #1e40af; text-decoration: none; cursor: pointer;">
-                                    {{ $loan->alasan_siswa ? '✏️ Lihat/Edit' : '➕ Tambah Laporan' }}
-                                </button>
-                                @if($loan->alasan_siswa)
-                                    <div style="margin-top: 0.5rem; padding: 0.5rem; background-color: #FEF3C7; border-left: 3px solid #F59E0B; font-size: 0.85rem;">
-                                        {{ $loan->alasan_siswa }}
-                                    </div>
-                                @endif
-                            @else
-                                <span style="color: #9CA3AF; font-style: italic; font-size: 0.85rem;">-</span>
-                            @endif
-                        </td>
-                        <td class="px-4 py-2 text-right">
-                            @if($loan->denda && $loan->denda > 0)
-                                <div style="color: #991B1B; font-weight: bold;">
-                                    Rp {{ number_format($loan->denda, 0, ',', '.') }}
-                                </div>
-                                <!-- Status Denda -->
-                                <div style="margin-top: 0.3rem;">
-                                    @if($loan->denda_status === 'menunggu_pembayaran')
-                                        <div style="font-size: 0.75rem; color: #991B1B; font-weight: bold;">
-                                            💸 Menunggu Pembayaran
-                                        </div>
-                                    @elseif($loan->denda_status === 'menunggu_verifikasi')
-                                        <div style="font-size: 0.75rem; color: #92400E; font-weight: bold;">
-                                            ⏳ Menunggu Verifikasi
-                                        </div>
-                                    @endif
-                                </div>
-                                @if($loan->status === 'approved' && $loan->denda_status === 'menunggu_pembayaran')
-                                    <a href="{{ route('siswa.denda-payments.create', $loan->id) }}" 
-                                       class="text-xs mt-1 inline-block px-2 py-1 rounded font-semibold" 
-                                       style="background-color: #DC2626; color: white; text-decoration: none;">
-                                        Bayar Sekarang
-                                    </a>
-                                @endif
-                            @else
-                                <span style="color: #059669; font-weight: bold;">-</span>
-                            @endif
-                        </td>
-                        <td class="px-4 py-2 text-center">
-                            @if($loan->status === 'pending')
-                                <span class="px-3 py-1 rounded-full text-sm font-semibold" style="background-color: #FEF3C7; color: #92400E;">
-                                    ⏳ Menunggu Approval
+                        <td class="px-6 py-4 text-center">
+                            @if($loan->status === 'dipinjam')
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    Dipinjam
                                 </span>
-                            @elseif($loan->status === 'approved')
-                                <span class="px-3 py-1 rounded-full text-sm font-semibold" style="background-color: #CDEDEA; color: #374151;">
-                                    ✓ Disetujui
+                            @elseif($loan->status === 'menunggu_pengembalian')
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                                    Menunggu Pengembalian
                                 </span>
-                            @elseif($loan->status === 'rejected')
-                                <span class="px-3 py-1 rounded-full text-sm font-semibold" style="background-color: #FCA5A5; color: #7F1D1D;">
-                                    ✗ Ditolak
+                            @elseif($loan->status === 'pending')
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                                    Menunggu Persetujuan
+                                </span>
+                            @elseif($loan->status === 'ditolak')
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-red-50 text-red-700 border border-red-200">
+                                    Ditolak
                                 </span>
                             @else
-                                <span class="px-3 py-1 rounded-full text-sm font-semibold" style="background-color: #CDEDEA; color: #374151;">
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-gray-50 text-gray-700 border border-gray-200">
                                     {{ ucfirst($loan->status) }}
+                                </span>
+                            @endif
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            @if($loan->status === 'dipinjam')
+                                <button onclick="openReturnModal({{ $loan->id }}, '{{ addslashes($loan->book->judul ?? '') }}')" 
+                                        class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105"
+                                        style="background-color: #3B82F6; color: white; border: 1px solid #2563EB;">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3-3m0 0l-3 3m3-3v12"></path>
+                                    </svg>
+                                    Kembalikan
+                                </button>
+                            @else
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-gray-100 text-gray-500">
+                                    -
                                 </span>
                             @endif
                         </td>
@@ -127,95 +133,178 @@
             </table>
         </div>
     @else
-        <div class="text-center py-8" style="color: #374151;">
-            <p class="text-lg">Tidak ada peminjaman aktif</p>
+        <div class="text-center py-12">
+            <div class="bg-gray-100 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-700 mb-2">Tidak Ada Peminjaman Aktif</h3>
+            <p class="text-gray-500 mb-6">Anda belum memiliki peminjaman buku yang sedang berjalan</p>
+            <a href="{{ route('siswa.loans.create') }}" class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200" style="background-color: #3B82F6; color: white;">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg>
+                Ajukan Pinjaman Baru
+            </a>
         </div>
     @endif
 </div>
 
-<!-- Riwayat Peminjaman -->
-<div class="rounded-lg shadow-lg p-6" style="background-color: #DCEBFA;">
-    <h2 class="text-2xl font-bold mb-4" style="color: #374151;">📚 Riwayat Peminjaman</h2>
+<!-- Elegant Riwayat Peminjaman -->
+<div class="rounded-2xl shadow-xl overflow-hidden" style="background-color: #FFFFFF; border: 1px solid #E2E8F0;">
+    <div class="bg-gradient-to-r from-purple-50 to-pink-50 px-6 py-4 border-b border-gray-200">
+        <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+            <span class="bg-purple-100 text-purple-600 rounded-lg p-2 mr-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </span>
+            Riwayat Peminjaman
+        </h2>
+    </div>
 
     @php
         $historyLoans = \App\Models\Loan::where('user_id', auth()->id())
             ->whereNotNull('tanggal_kembali')
-            ->with('tool')
+            ->with('book')
             ->orderBy('tanggal_kembali', 'desc')
             ->get();
     @endphp
 
     @if($historyLoans->count())
         <div class="overflow-x-auto">
-            <table class="w-full border-collapse">
-                <thead style="background-color: #CDEDEA;">
-                    <tr>
-                        <th class="px-4 py-2 text-left" style="color: #374151;">Alat</th>
-                        <th class="px-4 py-2 text-left" style="color: #374151;">Jumlah</th>
-                        <th class="px-4 py-2 text-left" style="color: #374151;">Tanggal Pinjam</th>
-                        <th class="px-4 py-2 text-left" style="color: #374151;">Tanggal Kembali</th>
+            <table class="w-full">
+                <thead>
+                    <tr class="bg-gray-50 border-b border-gray-200">
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Buku</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Jumlah</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Tanggal Pinjam</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Tanggal Kembali</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="divide-y divide-gray-200">
                     @foreach($historyLoans as $loan)
-                    <tr class="border-b" style="background-color: #FFF7E6;">
-                        <td class="px-4 py-2" style="color: #374151;">{{ $loan->tool->nama_alat ?? '-' }}</td>
-                        <td class="px-4 py-2" style="color: #374151;">{{ $loan->jumlah }}</td>
-                        <td class="px-4 py-2" style="color: #374151;">{{ $loan->tanggal_pinjam }}</td>
-                        <td class="px-4 py-2" style="color: #374151;">{{ $loan->tanggal_kembali }}</td>
+                    <tr class="hover:bg-gray-50 transition-colors duration-200">
+                        <td class="px-6 py-4">
+                            <div class="font-semibold text-gray-900">{{ $loan->book->judul ?? '-' }}</div>
+                            <div class="text-sm text-gray-500">{{ $loan->book->penulis ?? '-' }}</div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-700">{{ $loan->jumlah }}</td>
+                        <td class="px-6 py-4 text-gray-700">{{ \Carbon\Carbon::parse($loan->tanggal_pinjam)->format('d M Y') }}</td>
+                        <td class="px-6 py-4 text-gray-700">{{ \Carbon\Carbon::parse($loan->tanggal_kembali)->format('d M Y') }}</td>
                     </tr>
                     @endforeach
                 </tbody>
             </table>
         </div>
     @else
-        <div class="text-center py-8" style="color: #374151;">
-            <p class="text-lg">Belum ada riwayat peminjaman</p>
+        <div class="text-center py-12">
+            <div class="bg-gray-100 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-700 mb-2">Belum Ada Riwayat Peminjaman</h3>
+            <p class="text-gray-500">Riwayat peminjaman Anda akan muncul di sini setelah mengembalikan buku</p>
         </div>
     @endif
 </div>
 
-<!-- Modal Alasan Rusak/Hilang -->
-<div id="alasanModal" style="display: none; position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.5); align-items: center; justify-content: center; z-index: 50;">
-    <div style="border-radius: 0.5rem; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); padding: 1.5rem; max-width: 32rem; margin-left: 1rem; margin-right: 1rem; background-color: #DCEBFA; border: 4px solid #CDEDEA;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-            <h2 style="font-size: 1.25rem; font-weight: bold; color: #374151;">Laporan Kerusakan/Hilang</h2>
-            <button onclick="closeAlasanModal()" style="color: #9CA3AF; cursor: pointer; font-size: 1.5rem;">×</button>
+<!-- Simple & Clean Modal Konfirmasi Pengembalian -->
+<div id="returnModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); align-items: center; justify-content: center; z-index: 50;">
+    <div class="bg-white rounded-xl shadow-lg max-w-sm w-full mx-4 overflow-hidden">
+        <!-- Modal Header -->
+        <div class="px-6 py-4 border-b border-gray-100">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-gray-800">Konfirmasi Pengembalian</h3>
+                <button onclick="closeReturnModal()" class="text-gray-400 hover:text-gray-600 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
-        <p style="margin-bottom: 1rem; color: #374151;">Alat: <strong id="alasanToolName"></strong></p>
-        <form id="alasanForm" method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
-            @csrf
-            @method('PATCH')
-            <div>
-                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #374151;">Jelaskan kondisi alat (rusak/hilang):</label>
-                <textarea name="alasan_siswa" required style="width: 100%; padding: 0.5rem; border: 1px solid #D1D5DB; border-radius: 0.375rem; color: #374151; min-height: 100px;" placeholder="Contoh: Layar rusak karena jatuh, atau: Alat hilang di ruang praktik"></textarea>
-                <small style="color: #6B7280; display: block; margin-top: 0.25rem;">Laporan ini akan dilihat oleh petugas untuk menentukan harga denda</small>
+        
+        <!-- Modal Body -->
+        <div class="px-6 py-4">
+            <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-blue-100 rounded-full p-2">
+                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-gray-800 text-sm font-medium">
+                            Yakin ingin mengembalikan buku <strong id="returnBookTitle" class="text-blue-600"></strong>?
+                        </p>
+                        <p class="text-gray-500 text-xs mt-1">Buku akan menunggu konfirmasi admin</p>
+                    </div>
+                </div>
             </div>
-            <div style="display: flex; gap: 0.75rem;">
-                <button type="submit" style="flex: 1; padding: 0.5rem; border-radius: 0.375rem; font-weight: 600; background-color: #3B82F6; color: white; cursor: pointer;">
-                    Simpan Laporan
-                </button>
-                <button type="button" onclick="closeAlasanModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 rounded-lg">
-                    Batal
-                </button>
-            </div>
-        </form>
+            
+            <form id="returnForm" method="POST">
+                @csrf
+                @method('PATCH')
+                <div class="flex space-x-3">
+                    <button type="button" onclick="closeReturnModal()" 
+                            class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors duration-200 text-sm font-medium">
+                        Batal
+                    </button>
+                    <button type="submit" 
+                            class="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-200 text-sm font-medium">
+                        Kembalikan
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
 <script>
-    function openAlasanModal(id, toolName) {
-        document.getElementById('alasanToolName').textContent = toolName;
-        document.getElementById('alasanForm').action = `/siswa/loans/${id}/alasan`;
-        document.getElementById('alasanModal').style.display = 'flex';
+    function openReturnModal(id, bookTitle) {
+        console.log('Opening return modal for loan ID:', id);
+        console.log('Book title:', bookTitle);
+        
+        // Set book title
+        document.getElementById('returnBookTitle').textContent = bookTitle;
+        
+        // Set form action
+        const returnUrl = `/siswa/loans/${id}/kembalikan`;
+        document.getElementById('returnForm').action = returnUrl;
+        console.log('Return URL:', returnUrl);
+        
+        // Show modal
+        document.getElementById('returnModal').style.display = 'flex';
     }
 
-    function closeAlasanModal() {
-        document.getElementById('alasanModal').style.display = 'none';
+    function closeReturnModal() {
+        document.getElementById('returnModal').style.display = 'none';
     }
 
-    document.getElementById('alasanModal').addEventListener('click', function(e) {
-        if (e.target === this) closeAlasanModal();
+    // Close modal when clicking outside
+    document.getElementById('returnModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeReturnModal();
+        }
+    });
+
+    // Debug: Check if elements exist
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM loaded');
+        
+        const modal = document.getElementById('returnModal');
+        const returnBookTitle = document.getElementById('returnBookTitle');
+        const returnForm = document.getElementById('returnForm');
+        
+        console.log('Modal element:', modal);
+        console.log('Return book title element:', returnBookTitle);
+        console.log('Return form element:', returnForm);
+        
+        if (!modal) console.error('Modal element not found');
+        if (!returnBookTitle) console.error('Return book title element not found');
+        if (!returnForm) console.error('Return form element not found');
     });
 </script>
 

@@ -1,92 +1,58 @@
 @extends('layouts.admin')
 
 @section('content')
-<div class="container mx-auto px-6 py-8">
-    <div class="mb-8 flex justify-between items-center">
-        <div>
-            <h1 class="text-3xl font-black tracking-tight" style="color: #064E3B;">Log Aktivitas</h1>
-            <p class="text-sm font-medium text-emerald-600">Catatan riwayat aksi seluruh pengguna sistem</p>
-        </div>
-        <div class="bg-emerald-100 px-4 py-2 rounded-2xl">
-            <span class="text-xs font-black text-emerald-700 uppercase tracking-widest">
-                Total: {{ $logs->count() }} Log
-            </span>
-        </div>
+<div class="mb-4 flex items-center justify-between">
+    <h1 class="text-3xl font-bold" style="color: #374151;">📋 Log Aktivitas</h1>
+    <div class="px-4 py-2 rounded-lg" style="background-color: #D1FAE5; color: #065f46;">
+        <span class="text-sm font-semibold">Total: {{ $logs->count() }} Log</span>
     </div>
+</div>
 
-    <div class="bg-white rounded-3xl shadow-sm border border-emerald-50 overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-                <thead>
-                    <tr style="background-color: #ECFDF5;">
-                        <th class="px-6 py-4 text-xs font-black uppercase tracking-widest" style="color: #064E3B;">No</th>
-                        <th class="px-6 py-4 text-xs font-black uppercase tracking-widest" style="color: #064E3B;">User</th>
-                        <th class="px-6 py-4 text-xs font-black uppercase tracking-widest" style="color: #064E3B;">Aksi</th>
-                        <th class="px-6 py-4 text-xs font-black uppercase tracking-widest" style="color: #064E3B;">Keterangan</th>
-                        <th class="px-6 py-4 text-xs font-black uppercase tracking-widest" style="color: #064E3B;">Waktu</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-emerald-50">
-                    @forelse($logs as $index => $log)
-                    <tr class="hover:bg-emerald-50/30 transition-colors">
-                        
-                        <!-- No -->
-                        <td class="px-6 py-4 text-sm font-bold text-gray-400">
-                            {{ $index + 1 }}
-                        </td>
-
-                        <!-- USER (SUDAH TANPA HURUF DEPAN) -->
-                        <td class="px-6 py-4">
-                            <div class="flex items-center">
-                                <span class="text-sm font-bold text-gray-800">
-                                    {{ $log->user->name ?? 'User Dihapus' }}
-                                </span>
-                            </div>
-                        </td>
-
-                        <!-- AKSI -->
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-tighter" 
-                                  style="background-color: #D1FAE5; color: #065F46;">
-                                {{ $log->action }}
-                            </span>
-                        </td>
-
-                        <!-- KETERANGAN -->
-                        <td class="px-6 py-4">
-                            <p class="text-sm text-gray-600 font-medium leading-relaxed max-w-xs truncate">
-                                {{ $log->description ?? '-' }}
-                            </p>
-                        </td>
-
-                        <!-- WAKTU -->
-                        <td class="px-6 py-4">
-                            <div class="flex flex-col">
-                                <span class="text-sm font-bold text-gray-700">
-                                    {{ $log->created_at->format('d M Y') }}
-                                </span>
-                                <span class="text-[10px] font-black text-gray-400 uppercase">
-                                    {{ $log->created_at->format('H:i') }} WIB
-                                </span>
-                            </div>
-                        </td>
-
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="5" class="px-6 py-12 text-center">
-                            <div class="flex flex-col items-center">
-                                <span class="text-4xl mb-2">📜</span>
-                                <p class="text-sm font-bold text-gray-400">
-                                    Belum ada riwayat aktivitas yang tercatat
-                                </p>
-                            </div>
-                        </td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </div>
+<div class="rounded-lg shadow-lg overflow-hidden" style="background-color: white;">
+    <table class="w-full">
+        <thead style="background-color: #065f46;">
+            <tr>
+                <th class="px-4 py-3 text-left text-white font-semibold">No</th>
+                <th class="px-4 py-3 text-left text-white font-semibold">User</th>
+                <th class="px-4 py-3 text-left text-white font-semibold">Aksi</th>
+                <th class="px-4 py-3 text-left text-white font-semibold">Keterangan</th>
+                <th class="px-4 py-3 text-left text-white font-semibold">Waktu</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse($logs as $index => $log)
+            <tr class="border-b transition hover:opacity-90" style="background-color: #FFF7E6; border-color: #E5E7EB;">
+                <td class="px-4 py-3" style="color: #374151;">
+                    <span class="font-mono text-sm font-semibold" style="color: #065f46;">{{ $index + 1 }}</span>
+                </td>
+                <td class="px-4 py-3 font-semibold" style="color: #374151;">{{ $log->user->name ?? 'User Dihapus' }}</td>
+                <td class="px-4 py-3">
+                    <span class="px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                        {{ $log->action }}
+                    </span>
+                </td>
+                <td class="px-4 py-3" style="color: #374151;">{{ $log->description ?? '-' }}</td>
+                <td class="px-4 py-3" style="color: #374151;">
+                    <div class="text-sm">
+                        <div>{{ $log->created_at->format('d M Y') }}</div>
+                        <div class="text-xs text-gray-500">{{ $log->created_at->format('H:i') }} WIB</div>
+                    </div>
+                </td>
+            </tr>
+            @empty
+            <tr>
+                <td colspan="5" class="px-4 py-8 text-center" style="color: #6B7280;">
+                    <div class="mb-4">
+                        <svg class="w-16 h-16 mx-auto" style="color: #D1D5DB;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-lg font-semibold mb-2">Tidak ada log aktivitas</p>
+                    <p class="text-sm">Belum ada aktivitas yang tercatat dalam sistem</p>
+                </td>
+            </tr>
+            @endforelse
+        </tbody>
+    </table>
 </div>
 @endsection

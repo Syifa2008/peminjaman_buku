@@ -1,131 +1,125 @@
 @extends('layouts.siswa')
 
 @section('content')
-<div class="p-6" style="background-color: #FFF7E6;">
-    <div class="max-w-7xl mx-auto">
-        <!-- Header -->
-        <div class="mb-8">
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">📚 Riwayat Peminjaman</h1>
-            <p class="text-gray-600">Lihat semua peminjaman Anda yang sudah dikembalikan</p>
+<!-- Elegant Header -->
+<div class="mb-8 rounded-2xl shadow-xl p-8" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">📚 Riwayat Peminjaman</h1>
+            <p class="text-gray-600 text-lg">Lihat semua peminjaman buku Anda yang sudah selesai</p>
         </div>
-
-        <!-- Statistik -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-            <div class="bg-white rounded-lg shadow p-4">
-                <p class="text-gray-600 text-sm">Total Peminjaman</p>
-                <p class="text-3xl font-bold text-blue-600">{{ $historyLoans->total() }}</p>
+        <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-200">
+            <div class="text-center">
+                <div class="text-2xl font-bold text-emerald-600">{{ $historyLoans->count() }}</div>
+                <div class="text-sm text-gray-600">Total Riwayat</div>
             </div>
-            <div class="bg-white rounded-lg shadow p-4">
-                <p class="text-gray-600 text-sm">Tanpa Denda</p>
-                <p class="text-3xl font-bold text-green-600">
-                    {{ $historyLoans->where('denda', 0)->count() }}
-                </p>
-            </div>
-            <div class="bg-white rounded-lg shadow p-4">
-                <p class="text-gray-600 text-sm">Dengan Denda</p>
-                <p class="text-3xl font-bold text-red-600">
-                    {{ $historyLoans->where('denda', '>', 0)->count() }}
-                </p>
-            </div>
-            <div class="bg-white rounded-lg shadow p-4">
-                <p class="text-gray-600 text-sm">Total Denda Bayar</p>
-                <p class="text-3xl font-bold text-orange-600">
-                    Rp {{ number_format($totalDendaBayar, 0, ',', '.') }}
-                </p>
-            </div>
-        </div>
-
-        <!-- Tabel Riwayat -->
-        <div class="bg-white rounded-lg shadow overflow-hidden">
-            @if ($historyLoans->count() > 0)
-                <table class="w-full">
-                    <thead class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-sm font-semibold">No</th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold">Alat</th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold">Jumlah</th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold">Tanggal Pinjam</th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold">Target Kembali</th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold">Tanggal Kembali</th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold">Status Alat</th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold">Denda</th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-200">
-                        @foreach ($historyLoans as $loan)
-                            <tr class="hover:bg-gray-50 transition">
-                                <td class="px-6 py-4 text-sm text-gray-700">{{ $loop->iteration }}</td>
-                                <td class="px-6 py-4 text-sm font-semibold text-gray-900">{{ $loan->tool->nama_alat ?? '-' }}</td>
-                                <td class="px-6 py-4 text-sm text-gray-700">{{ $loan->jumlah }}</td>
-                                <td class="px-6 py-4 text-sm text-gray-700">{{ \Carbon\Carbon::parse($loan->tanggal_pinjam)->format('d M Y') }}</td>
-                                <td class="px-6 py-4 text-sm text-gray-700">{{ $loan->tanggal_kembali_target ? \Carbon\Carbon::parse($loan->tanggal_kembali_target)->format('d M Y') : '-' }}</td>
-                                <td class="px-6 py-4 text-sm text-gray-700">{{ \Carbon\Carbon::parse($loan->tanggal_kembali)->format('d M Y') }}</td>
-                                <td class="px-6 py-4 text-sm">
-                                    @if ($loan->status_alat === 'baik')
-                                        <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs font-semibold">✓ Baik</span>
-                                    @elseif ($loan->status_alat === 'rusak')
-                                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded text-xs font-semibold">⚠️ Rusak</span>
-                                    @elseif ($loan->status_alat === 'hilang')
-                                        <span class="px-2 py-1 bg-red-100 text-red-800 rounded text-xs font-semibold">✗ Hilang</span>
-                                    @else
-                                        <span class="px-2 py-1 bg-gray-100 text-gray-800 rounded text-xs font-semibold">-</span>
-                                    @endif
-                                </td>
-                                <td class="px-6 py-4 text-sm font-semibold">
-                                    @if ($loan->denda > 0)
-                                        <span class="text-red-600">Rp {{ number_format($loan->denda, 0, ',', '.') }}</span>
-                                        <br>
-                                        <small class="text-gray-600">
-                                            @if ($loan->denda_status === 'lunas')
-                                                ✓ <span class="text-green-600">Lunas</span>
-                                            @else
-                                                ⏳ <span class="text-orange-600">{{ ucfirst(str_replace('_', ' ', $loan->denda_status)) }}</span>
-                                            @endif
-                                        </small>
-                                    @else
-                                        <span class="text-green-600">Rp 0</span>
-                                    @endif
-                                </td>
-                                <td class="px-6 py-4 text-sm">
-                                    @if ($loan->denda > 0 && $loan->denda_status !== 'lunas')
-                                        <form action="{{ route('siswa.denda-payments.pay-now') }}" method="POST">
-    @csrf
-    <button type="submit"
-        class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition">
-        💳 Bayar
-    </button>
-</form>
-                                    @else
-                                        <span class="px-3 py-2 bg-gray-300 text-gray-600 text-xs font-semibold rounded-lg">
-                                            ✓ Selesai
-                                        </span>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            @else
-                <div class="p-8 text-center text-gray-500">
-                    <p>Belum ada riwayat peminjaman</p>
-                </div>
-            @endif
-        </div>
-
-        <!-- Pagination -->
-        @if ($historyLoans->hasPages())
-            <div class="mt-8">
-                {{ $historyLoans->links() }}
-            </div>
-        @endif
-
-        <!-- Back Button -->
-        <div class="mt-6">
-            <a href="{{ route('siswa.loans.index') }}" class="px-6 py-2 bg-gray-400 hover:bg-gray-500 text-white font-semibold rounded-lg transition">
-                ← Kembali
-            </a>
         </div>
     </div>
 </div>
+
+<!-- Elegant History Table -->
+<div class="rounded-2xl shadow-xl overflow-hidden" style="background-color: #FFFFFF; border: 1px solid #E2E8F0;">
+    @if ($historyLoans->count() > 0)
+        <div class="bg-gradient-to-r from-emerald-50 to-teal-50 px-6 py-4 border-b border-gray-200">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+                <span class="bg-emerald-100 text-emerald-600 rounded-lg p-2 mr-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </span>
+                Daftar Riwayat Peminjaman
+            </h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="bg-gray-50 border-b border-gray-200">
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Judul Buku</th>
+                        <th class="px-6 py-4 text-center text-sm font-semibold text-gray-700">Jumlah</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Tgl Pinjam</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Tgl Kembali</th>
+                        <th class="px-6 py-4 text-center text-sm font-semibold text-gray-700">Status</th>
+                        <th class="px-6 py-4 text-center text-sm font-semibold text-gray-700">Kondisi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    @foreach ($historyLoans as $loan)
+                    <tr class="hover:bg-gray-50 transition-colors duration-200">
+                        <td class="px-6 py-4">
+                            <div class="font-semibold text-gray-900">{{ $loan->book->judul ?? '-' }}</div>
+                            <div class="text-sm text-gray-500">{{ $loan->book->penulis ?? '-' }}</div>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="px-3 py-1 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                                {{ $loan->jumlah }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-gray-700">{{ \Carbon\Carbon::parse($loan->tanggal_pinjam)->format('d M Y') }}</td>
+                        <td class="px-6 py-4 text-gray-700">
+                            @if($loan->tanggal_kembali)
+                                {{ \Carbon\Carbon::parse($loan->tanggal_kembali)->format('d M Y') }}
+                            @else
+                                <span class="text-gray-400">-</span>
+                            @endif
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            @if($loan->status === 'selesai')
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    Selesai
+                                </span>
+                            @elseif($loan->status === 'rusak')
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-red-50 text-red-700 border border-red-200">
+                                    Rusak
+                                </span>
+                            @else
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-gray-50 text-gray-700 border border-gray-200">
+                                    {{ ucfirst($loan->status) }}
+                                </span>
+                            @endif
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            @if($loan->kondisi_buku === 'baik')
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    Baik
+                                </span>
+                            @elseif($loan->kondisi_buku === 'rusak')
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-red-50 text-red-700 border border-red-200">
+                                    Rusak
+                                </span>
+                            @else
+                                <span class="px-3 py-1 rounded-lg text-sm font-medium bg-gray-50 text-gray-700 border border-gray-200">
+                                    -
+                                </span>
+                            @endif
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @else
+        <div class="text-center py-12">
+            <div class="bg-gray-100 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-700 mb-2">Belum Ada Riwayat Peminjaman</h3>
+            <p class="text-gray-500">Riwayat peminjaman Anda akan muncul di sini setelah buku dikembalikan dan dikonfirmasi admin</p>
+        </div>
+    @endif
+</div>
+
+<!-- Elegant Back Button -->
+<div class="mt-8">
+    <a href="{{ route('siswa.dashboard') }}" 
+       class="inline-flex items-center px-6 py-3 rounded-lg text-sm font-medium transition-all duration-300 hover:shadow-lg hover:scale-105"
+       style="background-color: #F8FAFC; color: #374151; border: 1px solid #E2E8F0;">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        Kembali ke Dashboard
+    </a>
+</div>
+
 @endsection

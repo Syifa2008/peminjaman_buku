@@ -12,7 +12,7 @@ class Loan extends Model
     protected $fillable = [
         'nama_peminjam',
         'user_id',
-        'tool_id',
+        'book_id',
         'jumlah',
         'jumlah_kembali_baik',
         'jumlah_kembali_rusak',
@@ -20,9 +20,10 @@ class Loan extends Model
         'tanggal_pinjam',
         'tanggal_kembali_target',
         'tanggal_kembali',
+        'kondisi_buku',
         'catatan',
         'alasan_siswa',
-        'status_alat',
+        'status_buku',
         'harga_barang',
         'alasan_denda',
         'denda',
@@ -30,9 +31,9 @@ class Loan extends Model
         'status'
     ];
 
-    public function tool()
+    public function book()
     {
-        return $this->belongsTo(Tool::class);
+        return $this->belongsTo(Book::class);
     }
 
     public function user()

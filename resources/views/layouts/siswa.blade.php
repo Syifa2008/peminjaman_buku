@@ -4,94 +4,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siswa - SmartBC</title>
-
-    @vite(['resources/css/app.css','resources/js/app.js'])
-
+    <title>Siswa - SmartLibrary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* 1. Paksa Background Halaman & Tabel agar seragam dengan Admin */
-        body, [style*="background-color: #FFF7E6"] {
-            background-color: #F0FDF4 !important; 
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
         }
-
-        /* 2. Style Header Tabel Siswa */
-        thead {
-            background-color: #ECFDF5 !important;
-            border-bottom: 2px solid #A7F3D0 !important;
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
         }
-
-        /* 3. Warna Teks Judul */
-        h1, h2, th {
-            color: #064E3B !important;
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 10px;
         }
-
-        /* 4. Custom Scrollbar Sidebar */
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        /* Custom Scrollbar Sidebar */
         nav::-webkit-scrollbar {
-            width: 4px;
+            width: 6px;
         }
         nav::-webkit-scrollbar-thumb {
-            background: #059669;
+            background: rgba(255, 255, 255, 0.3);
             border-radius: 10px;
         }
     </style>
 </head>
 
-<body style="background-color: #F0FDF4;">
+<body class="bg-gradient-to-br from-emerald-50 via-teal-50 to-green-50 min-h-screen">
 
 <div class="flex min-h-screen">
 
-    <div class="w-64 text-white flex flex-col shadow-2xl border-r border-emerald-900" style="background-color: #064E3B;">
+    <!-- Sidebar -->
+    <div class="w-72 text-white flex flex-col shadow-2xl" style="background-color: #064e3b;">
 
-        <div class="p-6 text-2xl font-black tracking-tighter border-b border-emerald-800 flex items-center gap-2" style="background-color: #022C22;">
-            <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm shadow-inner"></div>
-            SmartBC
-        </div>
-
-        <div class="p-5 border-b border-emerald-800" style="background-color: #053E2F;">
+        <!-- Logo -->
+        <div class="p-6 border-b border-emerald-800">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-emerald-700 flex items-center justify-center border border-emerald-500">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-emerald-200">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-                    </svg>
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transform rotate-3 hover:rotate-6 transition-transform" style="background-color: #a8dadc;">
+                    <span class="text-2xl">📚</span>
                 </div>
                 <div>
-                    <p class="text-[10px] text-emerald-400 font-black uppercase tracking-widest leading-none mb-1">Peminjam</p>
-                    <p class="text-sm font-black truncate">{{ auth()->user()->name }}</p>
+                    <h1 class="text-2xl font-bold" style="color: #a8dadc;">SmartLibrary</h1>
+                    <p class="text-xs text-white/70 font-medium">Perpustakaan Digital</p>
                 </div>
             </div>
         </div>
 
-        <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+        <!-- User Profile -->
+        <div class="p-6 border-b border-gray-300">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center border-2 border-white/30" style="background-color: #a8dadc;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-white">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                        </svg>
+                    </div>
+                    <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                </div>
+                <div>
+                    <p class="text-xs text-emerald-200 font-semibold uppercase tracking-wider">Siswa</p>
+                    <p class="text-sm font-bold text-white">{{ auth()->user()->name }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
 
             <a href="{{ route('dashboard') }}"
-               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-bold border-l-4"
-               style="{{ request()->is('dashboard') ? 'background-color: #059669; color: #FFFFFF; border-color: #34D399;' : 'color: #A7F3D0; border-color: transparent;' }}">
-               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold group {{ request()->is('dashboard') ? 'bg-emerald-600 text-white shadow-lg' : 'text-emerald-100 hover:text-white hover:bg-emerald-700' }}">
+               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 group-hover:scale-110 transition-transform">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
                </svg>
-               Dashboard
+               <span class="group-hover:translate-x-1 transition-transform">Dashboard</span>
             </a>
 
             <div class="mt-6 mb-2 px-4">
                 <p class="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500 opacity-80">Menu Utama</p>
             </div>
 
-            <a href="{{ route('siswa.tools') }}"
-               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-bold border-l-4"
-               style="{{ request()->is('tools*') || request()->is('siswa/tools*') ? 'background-color: #059669; color: #FFFFFF; border-color: #34D399;' : 'color: #A7F3D0; border-color: transparent;' }}">
-               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+            <a href="{{ route('siswa.books') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold group {{ request()->is('siswa/books*') ? 'bg-emerald-600 text-white shadow-lg' : 'text-emerald-100 hover:text-white hover:bg-emerald-700' }}">
+               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 group-hover:scale-110 transition-transform">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
                </svg>
-               Daftar Alat
+               <span class="group-hover:translate-x-1 transition-transform">Data Buku</span>
             </a>
 
             <a href="{{ route('siswa.loans.create') }}"
-               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-bold border-l-4"
-               style="{{ request()->is('siswa/loans/create*') ? 'background-color: #059669; color: #FFFFFF; border-color: #34D399;' : 'color: #A7F3D0; border-color: transparent;' }}">
-               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold group {{ request()->is('siswa/loans/create*') ? 'bg-emerald-600 text-white shadow-lg' : 'text-emerald-100 hover:text-white hover:bg-emerald-700' }}">
+               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 group-hover:scale-110 transition-transform">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                </svg>
-               Ajukan Pinjaman
+               <span class="group-hover:translate-x-1 transition-transform">Ajukan Peminjaman</span>
             </a>
 
             <a href="{{ route('siswa.loans.index') }}"
@@ -100,7 +123,7 @@
                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3" />
                </svg>
-               Kembalikan Alat
+               Peminjaman Saya
             </a>
 
             <a href="{{ route('siswa.riwayat-peminjaman') }}"
@@ -112,35 +135,30 @@
                Riwayat Pinjam
             </a>
 
-            <a href="{{ route('siswa.denda-payments.index') }}"
-               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-bold border-l-4"
-               style="{{ request()->is('siswa/denda-payments*') ? 'background-color: #059669; color: #FFFFFF; border-color: #34D399;' : 'color: #A7F3D0; border-color: transparent;' }}">
-               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75m0 0a1.5 1.5 0 0 1-1.5 1.5h-.75m2.25-2.25a1.5 1.5 0 0 0-1.5-1.5h-.75m.75 3a1.5 1.5 0 0 1 1.5 1.5v.75m-1.5-2.25h.75m-3 3h.75m0 0a1.5 1.5 0 0 0 1.5 1.5v.75m0 0a1.5 1.5 0 0 1-1.5 1.5h-.75m2.25-2.25a1.5 1.5 0 0 0 1.5 1.5h.75m-3-3V1.5m0 0a1.5 1.5 0 0 1 1.5-1.5H18a1.5 1.5 0 0 1 1.5 1.5v.75m-1.5-2.25a1.5 1.5 0 0 0-1.5-1.5h-.75m.75 3h.75m0 0a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5h-7.5a1.5 1.5 0 0 1-1.5-1.5V15" />
-               </svg>
-               Bayar Denda
-            </a>
-
+            
         </nav>
 
+        <!-- Logout Button -->
         <div class="p-4 border-t border-emerald-800">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button class="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-black text-sm transition-all hover:bg-red-600 shadow-lg active:scale-95" 
-                        style="background-color: #059669; color: #FFFFFF;">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                <button class="w-full flex items-center justify-center gap-3 py-3 rounded-xl font-bold text-sm transition-all bg-red-600 text-white hover:bg-red-700 shadow-lg transform hover:scale-105 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 group-hover:rotate-12 transition-transform">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" />
                     </svg>
-                    Logout
+                    <span class="group-hover:translate-x-1 transition-transform">Keluar</span>
                 </button>
             </form>
         </div>
 
     </div>
 
-    <div class="flex-1 p-10 overflow-x-auto min-h-screen" style="background-color: #F0FDF4;">
-        <div class="max-w-7xl mx-auto">
-            @yield('content')
+    <!-- Main Content -->
+    <div class="flex-1 overflow-x-auto min-h-screen" style="background-color: #ffe4cd;">
+        <div class="p-8">
+            <div class="max-w-7xl mx-auto fade-in">
+                @yield('content')
+            </div>
         </div>
     </div>
 

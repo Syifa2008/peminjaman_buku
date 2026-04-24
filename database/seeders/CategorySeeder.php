@@ -11,12 +11,11 @@ class CategorySeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            ['nama_kategori' => 'Perkakas Tangan', 'deskripsi' => 'Alat-alat perkakas manual seperti palu, obeng, tang, dan kunci'],
-            ['nama_kategori' => 'Peralatan Laboratorium', 'deskripsi' => 'Peralatan untuk praktik laboratorium dan penelitian'],
-            ['nama_kategori' => 'Peralatan Komputer', 'deskripsi' => 'Hardware dan aksesori komputer'],
-            ['nama_kategori' => 'Peralatan Olahraga', 'deskripsi' => 'Alat-alat untuk kegiatan olahraga dan kebugaran'],
-            ['nama_kategori' => 'Peralatan Mesin', 'deskripsi' => 'Mesin-mesin dan peralatan workshop'],
-            ['nama_kategori' => 'Peralatan Elektronika', 'deskripsi' => 'Peralatan untuk praktik dan reparasi elektronika'],
+            ['nama_kategori' => 'Fiksi', 'deskripsi' => 'Buku-buku cerita fiksi dan novel'],
+            ['nama_kategori' => 'Non-Fiksi', 'deskripsi' => 'Buku-buku pengetahuan dan fakta'],
+            ['nama_kategori' => 'Pendidikan', 'deskripsi' => 'Buku pelajaran dan pendidikan'],
+            ['nama_kategori' => 'Sains & Teknologi', 'deskripsi' => 'Buku tentang sains dan teknologi'],
+            ['nama_kategori' => 'Bisnis & Ekonomi', 'deskripsi' => 'Buku tentang bisnis dan ekonomi'],
         ];
 
         foreach ($categories as $category) {

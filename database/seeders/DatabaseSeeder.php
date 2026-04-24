@@ -15,21 +15,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Seed categories first
-        $this->call(CategorySeeder::class);
+        // Seed books and categories
+        $this->call(BooksSeeder::class);
 
         // Create test users
-        User::factory()->create([
+        User::firstOrCreate(['email' => 'admin@example.com'], [
             'name' => 'Admin',
-            'email' => 'admin@test.com',
-            'password' => bcrypt('password123'),
+            'password' => bcrypt('password'),
             'role' => 'admin'
         ]);
 
-        User::factory()->create([
+        User::firstOrCreate(['email' => 'siswa@example.com'], [
             'name' => 'Siswa Test',
-            'email' => 'siswa@test.com',
-            'password' => bcrypt('password123'),
+            'password' => bcrypt('password'),
             'role' => 'siswa'
         ]);
     }

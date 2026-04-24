@@ -50,7 +50,7 @@
             <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
                 <span class="text-white text-sm"></span>
             </div>
-            SmartBC
+            SmartLibrary
         </div>
 
         <!-- USER INFO SEPERTI ADMIN -->

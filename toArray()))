@@ -1,0 +1,1 @@
+'Book ID: ' . $book- . ', Judul: ' . $book- . ', Fields: ' . implode(', ', array_keys($book-;

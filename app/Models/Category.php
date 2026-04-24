@@ -11,8 +11,20 @@ class Category extends Model
         'deskripsi'
     ];
 
-    public function tools()
+    public function books()
     {
-        return $this->hasMany(Tool::class);
+        return $this->hasMany(Book::class);
+    }
+
+    // Accessor untuk field nama
+    public function getNamaAttribute()
+    {
+        return $this->nama_kategori;
+    }
+
+    // Mutator untuk field nama
+    public function setNamaAttribute($value)
+    {
+        $this->nama_kategori = $value;
     }
 }
